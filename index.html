@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink &amp; Margin — Books &amp; Stationery (concept store)</title>
+<meta name="description" content="Ink & Margin is a fictional bookstore and stationery shop — a front-end shopping demo with a working catalogue, search, filters and cart. Concept by Compass Digital.">
+<meta name="theme-color" content="#F2EBDC">
+<meta property="og:title" content="Ink & Margin — A world of stories, ideas & possibilities">
+<meta property="og:description" content="A fictional bookstore & stationery concept with a working front-end catalogue and cart.">
+<meta property="og:image" content="assets/img/hero-flatlay.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-flatlay.webp">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#catalogue">Skip to the catalogue</a>
+
+<header class="masthead" id="top">
+  <a class="wordmark" href="#cover" aria-label="Ink and Margin — back to top">
+    <span class="wordmark__ink">Ink</span><span class="wordmark__amp" aria-hidden="true">&amp;</span><span class="wordmark__margin">Margin</span>
+  </a>
+  <nav class="toc-nav" aria-label="Sections">
+    <ol>
+      <li><a href="#shelves"><span class="roman">II</span>The Shelves</a></li>
+      <li><a href="#new"><span class="roman">III</span>New Books</a></li>
+      <li><a href="#desk"><span class="roman">IV</span>The Desk</a></li>
+      <li><a href="#lists"><span class="roman">V</span>Reading Lists</a></li>
+      <li><a href="#catalogue"><span class="roman">VI</span>Catalogue</a></li>
+    </ol>
+  </nav>
+  <div class="masthead__tools">
+    <button class="tool-btn" type="button" data-action="search" aria-label="Search the catalogue">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    </button>
+    <button class="tool-btn bag-btn" type="button" data-action="open-cart" aria-label="Open your bag, 0 items">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="bag-btn__label">Bag</span>
+      <span class="bag-count" data-cart-count>0</span>
+    </button>
+    <button class="tool-btn menu-btn" type="button" data-action="open-menu" aria-label="Open contents menu">
+      <span class="menu-btn__label">Contents</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- I. COVER -->
+  <section class="hero" id="cover" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="kicker"><span class="call">No. 001</span> Booksellers &amp; Stationers · A concept shop</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span>Enter a world</span></span>
+          <span class="line"><span><em>of</em> ideas.</span></span>
+        </h1>
+        <p class="hero__lede">A world of stories, ideas &amp; possibilities — novels and field guides, notebooks and nibs, paints and planners, gathered on one long and generous shelf.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--ink" href="#catalogue" data-scroll>Explore the Collection <span aria-hidden="true">→</span></a>
+          <a class="btn btn--line" href="#shelves" data-scroll>Browse the shelves</a>
+        </div>
+        <p class="margin-note hero__note">¹ Every title and product here is fictional — this is a working shopping demo.</p>
+      </div>
+
+      <div class="hero__book" aria-hidden="true">
+        <div class="book-stage">
+          <div class="book-page">
+            <div class="book-page__img"><img src="assets/img/hero-flatlay.webp" alt="" width="2400" height="1600" fetchpriority="high"></div>
+            <div class="book-page__text">
+              <span class="call">Chapter the first</span>
+              <p>In which a reader opens a door, and finds a desk, a lamp, and more shelves than expected.</p>
+            </div>
+          </div>
+          <div class="book-cover">
+            <div class="book-cover__front">
+              <span class="book-cover__rule"></span>
+              <span class="book-cover__title">Ink<br><em>&amp;</em><br>Margin</span>
+              <span class="book-cover__sub">Booksellers &amp; Stationers</span>
+              <span class="book-cover__rule"></span>
+            </div>
+            <div class="book-cover__back"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span>Scroll to open</span><i></i></div>
+  </section>
+
+  <!-- I. THE SHOP -->
+  <section class="spread" id="shop" aria-labelledby="shop-title">
+    <aside class="spread__margin" aria-hidden="true">
+      <span class="call">Ch. I</span>
+      <p class="margin-note">Read slowly. Write in the margins. Keep the receipt as a bookmark.</p>
+    </aside>
+    <div class="spread__text">
+      <h2 class="chapter-title" id="shop-title"><span class="roman">I.</span> A shop for the <em>curious</em></h2>
+      <p class="dropcap" data-reveal>Ink &amp; Margin is an imagined bookseller and stationer — the kind of shop where a novel sits beside a dot-grid notebook, a field guide beside a tin of watercolours, and a children's picture book beside a box of very brave pencils.</p>
+      <p data-reveal>We think the things you read and the things you write with belong together. So the shelves are arranged the way a good desk is: <span class="ink-mark">stories</span> within reach, <span class="ink-mark">tools</span> close at hand, and room left over for whatever you are about to begin.</p>
+      <p data-reveal>Browse by shelf, follow one of our reading lists, or go straight to the catalogue and search for something specific. Everything can be added to your bag.</p>
+    </div>
+    <div class="spread__images">
+      <figure class="spread__img spread__img--a" data-parallax="-8"><img src="assets/img/intro-reading-nook.webp" alt="A quiet reading corner with an open book in warm window light" width="2000" height="1333" loading="lazy"></figure>
+      <figure class="spread__img spread__img--b" data-parallax="10"><img src="assets/img/intro-shelf.webp" alt="Close view of books and paper stacked on a shelf" width="1200" height="1500" loading="lazy"><figcaption class="margin-note">fig. 1 — the long shelf</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- II. SHELVES / CONTENTS -->
+  <section class="contents" id="shelves" aria-labelledby="shelves-title">
+    <div class="contents__head">
+      <span class="call">Ch. II</span>
+      <h2 class="chapter-title" id="shelves-title">Contents <em>— the shelves</em></h2>
+      <p class="contents__lede">Five shelves, each with a temperament of its own. Choose one to open it in the catalogue.</p>
+    </div>
+    <div class="contents__body">
+      <ol class="contents__list" data-shelf-list>
+        <!-- rendered by script.js -->
+      </ol>
+      <div class="contents__preview" aria-hidden="true">
+        <figure class="shelf-art shelf-art--books is-active" data-shelf-art="books"><img src="assets/img/cat-books.webp" alt="" width="1600" height="1200" loading="lazy"><span class="shelf-art__tex"></span><figcaption>Spines, stacked</figcaption></figure>
+        <figure class="shelf-art shelf-art--stationery" data-shelf-art="stationery"><img src="assets/img/cat-stationery.webp" alt="" width="1600" height="1200" loading="lazy"><span class="shelf-art__tex"></span><figcaption>Paper &amp; nib</figcaption></figure>
+        <figure class="shelf-art shelf-art--art" data-shelf-art="art"><img src="assets/img/cat-art.webp" alt="" width="1600" height="1200" loading="lazy"><span class="shelf-art__tex"></span><figcaption>Pigment &amp; brush</figcaption></figure>
+        <figure class="shelf-art shelf-art--school" data-shelf-art="school"><img src="assets/img/cat-school.webp" alt="" width="1600" height="1200" loading="lazy"><span class="shelf-art__tex"></span><figcaption>Ruled &amp; ready</figcaption></figure>
+        <figure class="shelf-art shelf-art--office" data-shelf-art="office"><img src="assets/img/cat-office.webp" alt="" width="1600" height="1200" loading="lazy"><span class="shelf-art__tex"></span><figcaption>Squared away</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. NEW ON THE SHELF -->
+  <section class="newshelf" id="new" aria-labelledby="new-title">
+    <div class="newshelf__pin">
+      <div class="newshelf__head">
+        <span class="call">Ch. III</span>
+        <h2 class="chapter-title" id="new-title">New on <em>the shelf</em></h2>
+        <p>Eight books we would press into your hands. Covers designed in-house for this concept — every title and author is fictional.</p>
+        <div class="newshelf__nav">
+          <button class="round-btn" type="button" data-shelf-step="-1" aria-label="Scroll books left">←</button>
+          <button class="round-btn" type="button" data-shelf-step="1" aria-label="Scroll books right">→</button>
+        </div>
+      </div>
+      <div class="newshelf__viewport" data-shelf-viewport tabindex="0" aria-label="Featured books, scrollable">
+        <ul class="newshelf__track" data-featured>
+          <!-- rendered by script.js -->
+        </ul>
+      </div>
+      <div class="newshelf__plank" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- IV. THE DESK -->
+  <section class="desk" id="desk" aria-labelledby="desk-title">
+    <div class="desk__head">
+      <span class="call">Ch. IV</span>
+      <h2 class="chapter-title" id="desk-title">The Desk <em>— a stationery studio</em></h2>
+      <p>Notebooks that lie flat, pens that don't skip, paper with a little tooth. Tap a numbered note to look closer.</p>
+    </div>
+    <div class="desk__layout">
+      <figure class="desk__plate">
+        <div class="desk__img"><img src="assets/img/desk-flatlay.webp" alt="Overhead view of a creative desk scattered with notebooks, pens, pencils and paints" width="2400" height="1600" loading="lazy"></div>
+        <div class="desk__spots" data-desk-spots></div>
+      </figure>
+      <ol class="desk__notes" data-desk-notes></ol>
+    </div>
+  </section>
+
+  <!-- V. READING LISTS -->
+  <section class="lists" id="lists" aria-labelledby="lists-title">
+    <div class="lists__head">
+      <span class="call">Ch. V</span>
+      <h2 class="chapter-title" id="lists-title">Reading lists <em>&amp; desk sets</em></h2>
+    </div>
+    <div class="lists__tabs" role="tablist" aria-label="Curated collections" data-list-tabs></div>
+    <div class="lists__panel" role="tabpanel" data-list-panel tabindex="0"></div>
+  </section>
+
+  <!-- VI. CATALOGUE -->
+  <section class="catalogue" id="catalogue" aria-labelledby="cat-title">
+    <div class="catalogue__head">
+      <div>
+        <span class="call">Ch. VI</span>
+        <h2 class="chapter-title" id="cat-title">The Catalogue</h2>
+      </div>
+      <p class="catalogue__intro">Bestsellers, new arrivals and everything in between. Search, filter by shelf, sort, and add straight to your bag.</p>
+    </div>
+
+    <div class="toolbar" role="search">
+      <div class="search-field">
+        <label for="q" class="visually-hidden">Search by title, author or product</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="q" type="search" placeholder="Search titles, authors, notebooks…" autocomplete="off" data-search>
+        <button type="button" class="search-clear" data-search-clear aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="sort-field">
+        <label for="sort">Sort</label>
+        <select id="sort" data-sort>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="name-desc">Name: Z–A</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filter by shelf" data-shelf-chips></div>
+      <div class="chips chips--sub" role="group" aria-label="Filter by section" data-sub-chips hidden></div>
+    </div>
+
+    <div class="results-bar">
+      <p class="results-count" data-results-count aria-live="polite"></p>
+      <div class="active-filters" data-active-filters></div>
+    </div>
+
+    <ul class="grid" data-grid></ul>
+
+    <div class="empty" data-empty hidden>
+      <p class="empty__title">Nothing on this shelf yet.</p>
+      <p>No products match those filters. Try a shorter search or another shelf.</p>
+      <button class="btn btn--line" type="button" data-action="reset-filters">Clear all filters</button>
+    </div>
+
+    <div class="more">
+      <button class="btn btn--line" type="button" data-action="show-more" hidden>Show more</button>
+    </div>
+
+    <p class="footnote">* Labels such as “New”, “Bestseller” and “Staff pick” are illustrative. Titles, authors and products are fictional and created for this demonstration; prices are sample prices in Sri Lankan rupees.</p>
+  </section>
+
+  <!-- COLOPHON -->
+  <section class="colophon" id="colophon" aria-labelledby="colophon-title">
+    <div class="colophon__img" aria-hidden="true"><img src="assets/img/open-book.webp" alt="" width="2000" height="1333" loading="lazy"></div>
+    <div class="colophon__inner">
+      <span class="call">Colophon</span>
+      <h2 class="colophon__title" id="colophon-title">Every page<br>is a <em>door.</em></h2>
+      <p>Find the next one — a novel for the evening, a notebook for the morning, something to give away.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--paper" href="#catalogue" data-scroll>Start browsing <span aria-hidden="true">→</span></a>
+        <button class="btn btn--ghost" type="button" data-action="open-cart">View your bag</button>
+      </div>
+      <p class="colophon__set">Set in Gloock &amp; Newsreader, with Schibsted Grotesk and Spline Sans Mono. Covers composed in code. Photography from Unsplash.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <span class="wordmark wordmark--lg"><span class="wordmark__ink">Ink</span><span class="wordmark__amp">&amp;</span><span class="wordmark__margin">Margin</span></span>
+    <p>A world of stories, ideas &amp; possibilities.</p>
+  </div>
+  <nav class="footer__nav" aria-label="Footer">
+    <a href="#shelves" data-scroll>The Shelves</a>
+    <a href="#new" data-scroll>New Books</a>
+    <a href="#desk" data-scroll>The Desk</a>
+    <a href="#lists" data-scroll>Reading Lists</a>
+    <a href="#catalogue" data-scroll>Catalogue</a>
+    <a href="CREDITS.md">Image credits</a>
+  </nav>
+  <div class="footer__note">
+    <p><strong>About this demo.</strong> Ink &amp; Margin is a fictional shop. The catalogue, search, filters and bag work in your browser (the bag is saved on this device). There is no backend or payment gateway, so checkout is a demonstration: no order is placed, no payment is taken and nothing you type is sent anywhere.</p>
+    <p>Concept &amp; build by <a href="https://compassdigital.space" target="_blank" rel="noopener">Compass Digital</a>.</p>
+  </div>
+</footer>
+
+<!-- Mobile contents menu -->
+<dialog class="sheet menu-sheet" id="menu" aria-labelledby="menu-title">
+  <div class="sheet__inner">
+    <div class="sheet__head">
+      <h2 id="menu-title" class="sheet__title">Contents</h2>
+      <button class="close-btn" type="button" data-close aria-label="Close contents">×</button>
+    </div>
+    <ol class="menu-list">
+      <li><a href="#shop" data-scroll data-close-after><span class="roman">I</span>A shop for the curious</a></li>
+      <li><a href="#shelves" data-scroll data-close-after><span class="roman">II</span>The Shelves</a></li>
+      <li><a href="#new" data-scroll data-close-after><span class="roman">III</span>New on the shelf</a></li>
+      <li><a href="#desk" data-scroll data-close-after><span class="roman">IV</span>The Desk</a></li>
+      <li><a href="#lists" data-scroll data-close-after><span class="roman">V</span>Reading lists</a></li>
+      <li><a href="#catalogue" data-scroll data-close-after><span class="roman">VI</span>The Catalogue</a></li>
+    </ol>
+  </div>
+</dialog>
+
+<!-- Product drawer -->
+<dialog class="drawer product-drawer" id="product" aria-labelledby="pd-title">
+  <div class="drawer__inner" data-product-body></div>
+</dialog>
+
+<!-- Cart drawer -->
+<dialog class="drawer cart-drawer" id="cart" aria-labelledby="cart-title">
+  <div class="drawer__inner receipt">
+    <div class="drawer__head">
+      <div>
+        <span class="call" data-stamp></span>
+        <h2 id="cart-title" class="drawer__title">Your bag</h2>
+      </div>
+      <button class="close-btn" type="button" data-close aria-label="Close bag">×</button>
+    </div>
+    <div class="cart-body" data-cart-body></div>
+    <div class="cart-foot" data-cart-foot>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd data-subtotal>LKR 0</dd></div>
+      </dl>
+      <p class="cart-note">Delivery is shown at checkout. This is a demo — checkout won't take payment.</p>
+      <button class="btn btn--ink btn--block" type="button" data-action="checkout">Continue to demo checkout</button>
+      <button class="btn btn--line btn--block" type="button" data-close>Keep browsing</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Demo checkout -->
+<dialog class="modal checkout" id="checkout" aria-labelledby="co-title">
+  <div class="modal__inner">
+    <div class="drawer__head">
+      <div>
+        <span class="call">Demo checkout</span>
+        <h2 id="co-title" class="drawer__title">Checkout</h2>
+      </div>
+      <button class="close-btn" type="button" data-close aria-label="Close checkout">×</button>
+    </div>
+    <p class="demo-banner" role="note"><strong>Demonstration only.</strong> There is no payment gateway. Nothing you enter is stored or sent, and no order will be placed.</p>
+    <ol class="steps" aria-label="Checkout steps">
+      <li data-step-dot="1" class="is-current">Details</li>
+      <li data-step-dot="2">Delivery</li>
+      <li data-step-dot="3">Review</li>
+    </ol>
+    <form class="co-form" data-checkout-form novalidate>
+      <fieldset class="co-step" data-step="1">
+        <legend class="visually-hidden">Your details</legend>
+        <div class="field"><label for="co-name">Full name</label><input id="co-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="co-phone">Phone <span class="opt">(optional)</span></label><input id="co-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </fieldset>
+      <fieldset class="co-step" data-step="2" hidden>
+        <legend class="visually-hidden">Delivery</legend>
+        <div class="field"><label for="co-addr">Address</label><input id="co-addr" name="address" autocomplete="street-address" required></div>
+        <div class="field-row">
+          <div class="field"><label for="co-city">City</label><input id="co-city" name="city" autocomplete="address-level2" required></div>
+          <div class="field"><label for="co-post">Postcode</label><input id="co-post" name="postcode" autocomplete="postal-code" inputmode="numeric"></div>
+        </div>
+        <div class="field">
+          <span class="field__label" id="ship-label">Delivery speed</span>
+          <div class="radio-cards" role="radiogroup" aria-labelledby="ship-label">
+            <label class="radio-card"><input type="radio" name="ship" value="standard" checked><span><strong>Standard</strong><small>Sample rate · LKR 450</small></span></label>
+            <label class="radio-card"><input type="radio" name="ship" value="express"><span><strong>Express</strong><small>Sample rate · LKR 950</small></span></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="co-step" data-step="3" hidden>
+        <legend class="visually-hidden">Review</legend>
+        <div class="review" data-review></div>
+      </fieldset>
+      <div class="co-step co-done" data-step="4" hidden tabindex="-1">
+        <p class="stamp" aria-hidden="true">Demo<br>complete</p>
+        <h3>That's the end of the demo.</h3>
+        <p><strong>No order was placed and no payment was taken.</strong> The details you typed stayed in this page and have now been cleared. In a real store, this is where payment and an order confirmation would happen.</p>
+        <div class="co-done__actions">
+          <button class="btn btn--ink" type="button" data-action="clear-and-close">Empty bag &amp; keep browsing</button>
+          <button class="btn btn--line" type="button" data-close>Keep my bag</button>
+        </div>
+      </div>
+      <p class="form-error" data-form-error role="alert"></p>
+      <div class="co-actions" data-co-actions>
+        <button class="btn btn--line" type="button" data-co-back hidden>Back</button>
+        <button class="btn btn--ink" type="submit" data-co-next>Continue</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
